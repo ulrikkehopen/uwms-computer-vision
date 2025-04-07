@@ -17,12 +17,12 @@ class FishDetector(Node):
         print("Code started")
 
         # Load YOLO model
-        self.model = YOLO("/home/khadas/computer-vision/src/cv_algorithm/nanoBestYolo.pt")
+        self.model = YOLO("/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt")
 
         # Save paths
-        self.save_path_csv = "/home/khadas/computer-vision/src/cv_algorithm/fish_data.csv"
-        self.save_path = "/home/khadas/computer-vision/src/cv_algorithm/images"
-        self.save_dir = "/home/khadas/computer-vision/src/cv_algorithm/results"
+        self.save_path_csv = "/home/khadas/computer-vision/yolo_output/fish_data.csv"
+        self.save_path = "/home/khadas/computer-vision/yolo_output/images"
+        self.save_dir = "/home/khadas/computer-vision/yolo_output/results"
         os.makedirs(self.save_path, exist_ok=True)
         os.makedirs(self.save_dir, exist_ok=True)
 

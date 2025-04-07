@@ -1,4 +1,125 @@
 # computer-vision
+This is a guide for setting up the computer vision with the Intel Realsense D435 Camera and YOLOv8 algorithm. Hardware is specified in the thesis.
+
+This project uses Khadas VIM4, and a ubuntu computer.
+It should also work on other microprocessors, as long as they have Ubuntu 24.04.
+
+## Preliminary steps
+Steps to set up the system before importing from tht Github.
+
+### Flashing the Khadas VIM4
+- Download the [OS image](https://dl.khadas.com/products/vim4/firmware/ubuntu/) , "vim4-ubuntu-24.04-server-linux-5.15-fenix-1.7.3-241129-emmc.img.xz"
+- Flash the VIM4 using the [official khadas guide](https://docs.khadas.com/products/sbc/vim4/install-os/install-os-into-emmc-via-usb-tool)
+
+### Setting up SSH
+Easiest way to program a microprocessor(MP) is to set up a ssh (secure shell).
+
+- (Optional step but makes things much easier later on):
+On your computer download visual studio code. In vscode, download the extensions named "Remote - SSH" from Microsoft.
+This will add a new menu on the left called "Remote explorer".
+
+The MP and your computer have to be on the same wifi. If you have a wifi that allows communication between devices locally, no worries. If not there are two options:
+1. Use mobile hotspot from your smartphone
+2. Most laptops have an option to "share" their wifi as a router would. Which makes it possible to connect SSH using eduroam or similar networks. (recommended method)
+
+Connect a keyboard to the MP and connect it to a screen.
+
+Check for available WiFi:
+```
+nmcli d wifi list
+```
+
+If your wifi does not show up, worry not, it takes some time.
+Connect to a wifi:
+```
+nmcli d wifi connect "<ssid>" password "<password>"
+```
+
+If you want to double check if there is a connection write:
+```
+nmcli c
+```
+
+This should give you all previous connections, and the wifi currently connected should be green.
+Check if SSH is activated on the MP:
+
+```
+sudo systemctl status ssh
+```
+
+If it is not enabled write:
+```
+sudo systemctl start ssh
+sudo systemctl enable ssh
+```
+And check again.
+
+Finally check the MPs ip adress:
+```
+ip a
+```
+
+The ip adress is the one under "wlan0" next to "inet".
+
+Make sure your computer is connected to the same wifi as the MP (not necesarry if hotspot from laptopt).
+In vscode open the extensions-tab and press the pluss sign next to "SSH". This should open the text-box at the top of the screen.
+Write:
+
+```
+ssh <name>@<ip>
+```
+
+Where "name" is whatever is written before "@" on the MP. (on Khadas VIM3/4 it is khadas@Khadas, meaning "name" is khadas).
+"ip" is the ip-adress found on the MP.
+
+Writing in the terminal in vscode, will now be the same as writing directly on the MP.
+
+## Importing this directory to your MP
+To import this directory to the MP simply go to the file location wherever you want it to appear and write:
+```
+sudo git clone http://turlab.itk.ntnu.no/turlab/sensing-rig/computer-vision.git
+```
+
+## Downloading nessecary packages and libraries
+This project requires python version 3.9 for these libraries:
+- pyrealsens2 
+(currently not supported for python 3.12 as of june 2025)
+
+Install python version 3.9 if you have not already:
+Update the system:
+```
+sudo apt update
+sudo apt upgrade -y
+```
+Install python 3.9:
+```
+sudo apt install -y python3.9 python3.9-dev python3.9-distutils
+```
+Install pip for Python 3.9:
+```
+curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.9
+```
+Optional (make version python 3.9 the default):
+```
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 1
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 2
+sudo update-alternatives --config python3
+```
+Now check your version, should be 3.9:
+```
+python3 --version
+pip3 --version
+```
+
+
+
+Since other parts of the rig uses python 3.12 we install this first if you have not already:
+
+
+
+
+
+
 
 
 
