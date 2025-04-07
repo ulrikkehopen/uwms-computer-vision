@@ -16,7 +16,7 @@ class FishDetector(Node):
 
         print("Code started")
 
-        # Load YOLO model (consider using yolov8n.pt for better performance on Khadas)
+        # Load YOLO model
         self.model = YOLO("/home/khadas/computer-vision/src/cv_algorithm/nanoBestYolo.pt")
 
         # Save paths
@@ -87,7 +87,7 @@ class FishDetector(Node):
                     self.motion_detected = True
                     #time.sleep(2)  # Delay after detection
 
-                # YOLO only if motion was detected
+                # Run YOLO if motion was detected
                 if self.motion_detected and self.last_saved_file:
                     print("Running YOLO on captured image.")
                     results = self.model.predict([self.last_saved_file], conf=0.5)
