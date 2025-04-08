@@ -162,6 +162,23 @@ python3.9 -m pip install --user ultralytics
 python3.9 -m pip install --user opencv-python torch torchvision matplotlib pillow numpy
 ```
 ### Install pyrealsense2 for python 3.9
+```
+python3.9 -m pip install --user pyrealsense2==2.55.1.6486
+```
+
+## Launch the YOLO script
+In one terminal run this:
+```
+source /opt/ros/jazzy/setup.bash
+python3.9 ~/computer-vision/src/cv_algorithm/scripts/fish_yolo.py
+```
+
+## Launch the ROS2 publisher node 
+In a second terminal run this:
+```
+source /opt/ros/jazzy/setup.bash
+ros2 run cv_algorithm fish_publisher
+```
 
 
 
