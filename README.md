@@ -82,6 +82,7 @@ sudo git clone http://turlab.itk.ntnu.no/turlab/sensing-rig/computer-vision.git
 ## Install ROS2 Jazzy
 Follow the [ROS2 installation guide](https://docs.ros.org/en/jazzy/Installation/Ubuntu-Install-Debs.html)
 Or just use this:
+
 Enable required repositories
 ```
 locale  # check for UTF-8
@@ -121,45 +122,47 @@ source /opt/ros/jazzy/setup.bash
 ```
 Now your ROS2 is installed and should work!
 
-
-
-
-
-
 ## Downloading nessecary packages and libraries
-This project requires python version 3.9 for these libraries:
+
+### Python 3.9
+This project requires Python version 3.9 for the following library:
 - pyrealsens2 
 (currently not supported for python 3.12 as of june 2025)
 
-Install python version 3.9 if you have not already:
-Update the system:
+We need to install python 3.9 to run the cv_algorithm, while still the systemwide Khadas VIM4 runs on 3.12:
 ```
 sudo apt update
 sudo apt upgrade -y
 ```
-Install python 3.9:
 ```
 sudo apt install -y python3.9 python3.9-dev python3.9-distutils
 ```
-Install pip for Python 3.9:
 ```
 curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.9
 ```
-Optional (make version python 3.9 the default):
+Verify installation
 ```
-sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.12 1
-sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.9 2
-sudo update-alternatives --config python3
+python3.9 --version
+python3.9 -m pip --version
 ```
-Now check your version, should be 3.9:
+### opencv
 ```
-python3 --version
-pip3 --version
+python3.9 -m pip install opencv-python
 ```
+### Install numpy for python 3.9
+```
+python3.9 -m pip install --upgrade --force-reinstall --user numpy
 
+```
+### Install ultralytics for python 3.9
+```
+python3.9 -m pip install --user ultralytics
+```
+```
+python3.9 -m pip install --user opencv-python torch torchvision matplotlib pillow numpy
+```
+### Install pyrealsense2 for python 3.9
 
-
-Since other parts of the rig uses python 3.12 we install this first if you have not already:
 
 
 
