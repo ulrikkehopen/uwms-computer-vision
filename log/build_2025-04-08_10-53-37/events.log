@@ -1,0 +1,73 @@
+[0.000000] (-) TimerEvent: {}
+[0.000790] (cv_algorithm) JobQueued: {'identifier': 'cv_algorithm', 'dependencies': OrderedDict()}
+[0.001539] (cv_algorithm) JobStarted: {'identifier': 'cv_algorithm'}
+[0.099456] (-) TimerEvent: {}
+[0.200128] (-) TimerEvent: {}
+[0.300977] (-) TimerEvent: {}
+[0.402631] (-) TimerEvent: {}
+[0.504189] (-) TimerEvent: {}
+[0.605762] (-) TimerEvent: {}
+[0.707410] (-) TimerEvent: {}
+[0.809043] (-) TimerEvent: {}
+[0.910650] (-) TimerEvent: {}
+[1.012335] (-) TimerEvent: {}
+[1.113654] (-) TimerEvent: {}
+[1.215236] (-) TimerEvent: {}
+[1.316778] (-) TimerEvent: {}
+[1.418378] (-) TimerEvent: {}
+[1.519971] (-) TimerEvent: {}
+[1.621531] (-) TimerEvent: {}
+[1.723150] (-) TimerEvent: {}
+[1.824913] (-) TimerEvent: {}
+[1.926536] (-) TimerEvent: {}
+[2.028139] (-) TimerEvent: {}
+[2.129661] (-) TimerEvent: {}
+[2.231264] (-) TimerEvent: {}
+[2.332792] (-) TimerEvent: {}
+[2.434404] (-) TimerEvent: {}
+[2.536317] (-) TimerEvent: {}
+[2.637953] (-) TimerEvent: {}
+[2.671386] (cv_algorithm) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../build/cv_algorithm', 'build', '--build-base', '/home/khadas/computer-vision/build/cv_algorithm/build', 'install', '--record', '/home/khadas/computer-vision/build/cv_algorithm/install.log', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/khadas/computer-vision/src/cv_algorithm', 'env': {'LANGUAGE': 'en_US.UTF-8', 'USER': 'khadas', 'SSH_CLIENT': '172.20.10.14 51529 22', 'XDG_SESSION_TYPE': 'tty', 'GIT_ASKPASS': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/extensions/git/dist/askpass.sh', 'SHLVL': '1', 'LD_LIBRARY_PATH': '/opt/ros/jazzy/opt/rviz_ogre_vendor/lib:/opt/ros/jazzy/lib/aarch64-linux-gnu:/opt/ros/jazzy/opt/gz_math_vendor/lib:/opt/ros/jazzy/opt/gz_utils_vendor/lib:/opt/ros/jazzy/opt/gz_cmake_vendor/lib:/opt/ros/jazzy/lib', 'BROWSER': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/bin/helpers/browser.sh', 'HOME': '/home/khadas', 'OLDPWD': '/home/khadas/computer-vision', 'TERM_PROGRAM_VERSION': '1.99.0', 'GST_DEFAULT_V4L2_BUF_MODE': 'DMA_BUF_IMPORT', 'VSCODE_IPC_HOOK_CLI': '/run/user/1000/vscode-ipc-2a05b08a-36b8-41f3-ba9f-bafcbb9ec014.sock', 'ROS_PYTHON_VERSION': '3', 'VSCODE_GIT_ASKPASS_MAIN': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/extensions/git/dist/askpass-main.js', 'VSCODE_GIT_ASKPASS_NODE': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/node', 'SSL_CERT_FILE': '/usr/lib/ssl/cert.pem', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'COLCON_PREFIX_PATH': '/home/khadas/computer-vision/install', 'ROS_DISTRO': 'jazzy', 'LOGNAME': 'khadas', '_': '/usr/bin/colcon', 'ROS_VERSION': '2', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm-256color', 'XDG_SESSION_ID': '1', 'PATH': '/opt/ros/jazzy/bin:/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/bin/remote-cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'XDG_RUNTIME_DIR': '/run/user/1000', 'SSL_CERT_DIR': '/usr/lib/ssl/certs', 'LANG': 'en_US.UTF-8', 'VSCODE_GIT_IPC_HANDLE': '/run/user/1000/vscode-git-bbda24d7c0.sock', 'TERM_PROGRAM': 'vscode', 'AMENT_PREFIX_PATH': '/home/khadas/computer-vision/install/cv_algorithm:/opt/ros/jazzy', 'LC_MESSAGES': 'en_US.UTF-8', 'SHELL': '/bin/bash', 'ROS_AUTOMATIC_DISCOVERY_RANGE': 'SUBNET', 'VSCODE_GIT_ASKPASS_EXTRA_ARGS': '', 'PWD': '/home/khadas/computer-vision/build/cv_algorithm', 'LC_ALL': 'en_US.UTF-8', 'SSH_CONNECTION': '172.20.10.14 51529 172.20.10.13 22', 'PYTHONPATH': '/home/khadas/computer-vision/build/cv_algorithm/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages:/home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages:/opt/ros/jazzy/lib/python3.12/site-packages', 'HDMISRC': 'hdmi2', 'COLCON': '1', 'CMAKE_PREFIX_PATH': '/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor'}, 'shell': False}
+[2.738413] (-) TimerEvent: {}
+[2.840412] (-) TimerEvent: {}
+[2.941967] (-) TimerEvent: {}
+[3.043768] (-) TimerEvent: {}
+[3.145316] (-) TimerEvent: {}
+[3.246948] (-) TimerEvent: {}
+[3.348665] (-) TimerEvent: {}
+[3.450273] (-) TimerEvent: {}
+[3.551879] (-) TimerEvent: {}
+[3.553164] (cv_algorithm) StdoutLine: {'line': b'running egg_info\n'}
+[3.617379] (cv_algorithm) StdoutLine: {'line': b'writing ../../build/cv_algorithm/cv_algorithm.egg-info/PKG-INFO\n'}
+[3.620047] (cv_algorithm) StdoutLine: {'line': b'writing dependency_links to ../../build/cv_algorithm/cv_algorithm.egg-info/dependency_links.txt\n'}
+[3.621851] (cv_algorithm) StdoutLine: {'line': b'writing entry points to ../../build/cv_algorithm/cv_algorithm.egg-info/entry_points.txt\n'}
+[3.623535] (cv_algorithm) StdoutLine: {'line': b'writing requirements to ../../build/cv_algorithm/cv_algorithm.egg-info/requires.txt\n'}
+[3.625128] (cv_algorithm) StdoutLine: {'line': b'writing top-level names to ../../build/cv_algorithm/cv_algorithm.egg-info/top_level.txt\n'}
+[3.652155] (-) TimerEvent: {}
+[3.751255] (cv_algorithm) StdoutLine: {'line': b"reading manifest file '../../build/cv_algorithm/cv_algorithm.egg-info/SOURCES.txt'\n"}
+[3.753405] (-) TimerEvent: {}
+[3.754674] (cv_algorithm) StdoutLine: {'line': b"writing manifest file '../../build/cv_algorithm/cv_algorithm.egg-info/SOURCES.txt'\n"}
+[3.756484] (cv_algorithm) StdoutLine: {'line': b'running build\n'}
+[3.758069] (cv_algorithm) StdoutLine: {'line': b'running build_py\n'}
+[3.759769] (cv_algorithm) StdoutLine: {'line': b'copying cv_algorithm/fish_publisher.py -> /home/khadas/computer-vision/build/cv_algorithm/build/lib/cv_algorithm\n'}
+[3.761420] (cv_algorithm) StdoutLine: {'line': b'running install\n'}
+[3.774606] (cv_algorithm) StdoutLine: {'line': b'running install_lib\n'}
+[3.843263] (cv_algorithm) StdoutLine: {'line': b'copying /home/khadas/computer-vision/build/cv_algorithm/build/lib/cv_algorithm/fish_publisher.py -> /home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm\n'}
+[3.843911] (cv_algorithm) StdoutLine: {'line': b'byte-compiling /home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm/fish_publisher.py to fish_publisher.cpython-312.pyc\n'}
+[3.844475] (cv_algorithm) StdoutLine: {'line': b'running install_data\n'}
+[3.844955] (cv_algorithm) StdoutLine: {'line': b'running install_egg_info\n'}
+[3.853540] (-) TimerEvent: {}
+[3.915068] (cv_algorithm) StdoutLine: {'line': b"removing '/home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm-0.0.0-py3.12.egg-info' (and everything under it)\n"}
+[3.917231] (cv_algorithm) StdoutLine: {'line': b'Copying ../../build/cv_algorithm/cv_algorithm.egg-info to /home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm-0.0.0-py3.12.egg-info\n'}
+[3.919199] (cv_algorithm) StdoutLine: {'line': b'running install_scripts\n'}
+[3.953994] (-) TimerEvent: {}
+[4.055789] (-) TimerEvent: {}
+[4.157398] (-) TimerEvent: {}
+[4.259278] (-) TimerEvent: {}
+[4.359620] (cv_algorithm) StdoutLine: {'line': b'Installing fish_publisher script to /home/khadas/computer-vision/install/cv_algorithm/lib/cv_algorithm\n'}
+[4.361260] (-) TimerEvent: {}
+[4.362081] (cv_algorithm) StdoutLine: {'line': b"writing list of installed files to '/home/khadas/computer-vision/build/cv_algorithm/install.log'\n"}
+[4.461918] (-) TimerEvent: {}
+[4.506029] (cv_algorithm) CommandEnded: {'returncode': 0}
+[4.537664] (cv_algorithm) JobEnded: {'identifier': 'cv_algorithm', 'rc': 0}
+[4.540252] (-) EventReactorShutdown: {}

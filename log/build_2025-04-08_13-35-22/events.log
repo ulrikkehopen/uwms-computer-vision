@@ -1,0 +1,61 @@
+[0.000000] (-) TimerEvent: {}
+[0.000894] (cv_algorithm) JobQueued: {'identifier': 'cv_algorithm', 'dependencies': OrderedDict()}
+[0.001680] (cv_algorithm) JobStarted: {'identifier': 'cv_algorithm'}
+[0.099448] (-) TimerEvent: {}
+[0.200057] (-) TimerEvent: {}
+[0.300870] (-) TimerEvent: {}
+[0.402434] (-) TimerEvent: {}
+[0.503997] (-) TimerEvent: {}
+[0.605702] (-) TimerEvent: {}
+[0.707310] (-) TimerEvent: {}
+[0.808928] (-) TimerEvent: {}
+[0.910473] (-) TimerEvent: {}
+[1.012029] (-) TimerEvent: {}
+[1.113650] (-) TimerEvent: {}
+[1.215213] (-) TimerEvent: {}
+[1.317007] (-) TimerEvent: {}
+[1.418733] (-) TimerEvent: {}
+[1.520457] (-) TimerEvent: {}
+[1.622114] (-) TimerEvent: {}
+[1.723808] (-) TimerEvent: {}
+[1.825425] (-) TimerEvent: {}
+[1.927016] (-) TimerEvent: {}
+[2.028763] (-) TimerEvent: {}
+[2.130624] (-) TimerEvent: {}
+[2.179388] (cv_algorithm) Command: {'cmd': ['/usr/bin/python3', '-W', 'ignore:setup.py install is deprecated', '-W', 'ignore:easy_install command is deprecated', 'setup.py', 'egg_info', '--egg-base', '../../build/cv_algorithm', 'build', '--build-base', '/home/khadas/computer-vision/build/cv_algorithm/build', 'install', '--record', '/home/khadas/computer-vision/build/cv_algorithm/install.log', '--single-version-externally-managed', 'install_data'], 'cwd': '/home/khadas/computer-vision/src/cv_algorithm', 'env': {'LANGUAGE': 'en_US.UTF-8', 'USER': 'khadas', 'SSH_CLIENT': '172.20.10.14 56429 22', 'XDG_SESSION_TYPE': 'tty', 'GIT_ASKPASS': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/extensions/git/dist/askpass.sh', 'SHLVL': '1', 'BROWSER': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/bin/helpers/browser.sh', 'HOME': '/home/khadas', 'OLDPWD': '/home/khadas/computer-vision', 'TERM_PROGRAM_VERSION': '1.99.0', 'GST_DEFAULT_V4L2_BUF_MODE': 'DMA_BUF_IMPORT', 'VSCODE_IPC_HOOK_CLI': '/run/user/1000/vscode-ipc-0c8c1462-b745-4328-a016-7d3e3e137f83.sock', 'VSCODE_GIT_ASKPASS_MAIN': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/extensions/git/dist/askpass-main.js', 'VSCODE_GIT_ASKPASS_NODE': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/node', 'SSL_CERT_FILE': '/usr/lib/ssl/cert.pem', 'DBUS_SESSION_BUS_ADDRESS': 'unix:path=/run/user/1000/bus', 'COLORTERM': 'truecolor', 'LOGNAME': 'khadas', '_': '/usr/bin/colcon', 'XDG_SESSION_CLASS': 'user', 'TERM': 'xterm-256color', 'XDG_SESSION_ID': '1', 'PATH': '/home/khadas/.vscode-server/cli/servers/Stable-4437686ffebaf200fa4a6e6e67f735f3edf24ada/server/bin/remote-cli:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin', 'XDG_RUNTIME_DIR': '/run/user/1000', 'SSL_CERT_DIR': '/usr/lib/ssl/certs', 'LANG': 'en_US.UTF-8', 'VSCODE_GIT_IPC_HANDLE': '/run/user/1000/vscode-git-917fef548c.sock', 'TERM_PROGRAM': 'vscode', 'LC_MESSAGES': 'en_US.UTF-8', 'SHELL': '/bin/bash', 'VSCODE_GIT_ASKPASS_EXTRA_ARGS': '', 'PWD': '/home/khadas/computer-vision/build/cv_algorithm', 'LC_ALL': 'en_US.UTF-8', 'SSH_CONNECTION': '172.20.10.14 56429 172.20.10.13 22', 'HDMISRC': 'hdmi2', 'COLCON': '1', 'PYTHONPATH': '/home/khadas/computer-vision/build/cv_algorithm/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages:'}, 'shell': False}
+[2.230959] (-) TimerEvent: {}
+[2.332532] (-) TimerEvent: {}
+[2.434155] (-) TimerEvent: {}
+[2.535709] (-) TimerEvent: {}
+[2.637349] (-) TimerEvent: {}
+[2.738942] (-) TimerEvent: {}
+[2.821554] (cv_algorithm) StdoutLine: {'line': b'running egg_info\n'}
+[2.839224] (-) TimerEvent: {}
+[2.857298] (cv_algorithm) StdoutLine: {'line': b'writing ../../build/cv_algorithm/cv_algorithm.egg-info/PKG-INFO\n'}
+[2.859693] (cv_algorithm) StdoutLine: {'line': b'writing dependency_links to ../../build/cv_algorithm/cv_algorithm.egg-info/dependency_links.txt\n'}
+[2.861602] (cv_algorithm) StdoutLine: {'line': b'writing entry points to ../../build/cv_algorithm/cv_algorithm.egg-info/entry_points.txt\n'}
+[2.863392] (cv_algorithm) StdoutLine: {'line': b'writing requirements to ../../build/cv_algorithm/cv_algorithm.egg-info/requires.txt\n'}
+[2.865045] (cv_algorithm) StdoutLine: {'line': b'writing top-level names to ../../build/cv_algorithm/cv_algorithm.egg-info/top_level.txt\n'}
+[2.932934] (cv_algorithm) StdoutLine: {'line': b"reading manifest file '../../build/cv_algorithm/cv_algorithm.egg-info/SOURCES.txt'\n"}
+[2.936303] (cv_algorithm) StdoutLine: {'line': b"writing manifest file '../../build/cv_algorithm/cv_algorithm.egg-info/SOURCES.txt'\n"}
+[2.938414] (cv_algorithm) StdoutLine: {'line': b'running build\n'}
+[2.939992] (-) TimerEvent: {}
+[2.941010] (cv_algorithm) StdoutLine: {'line': b'running build_py\n'}
+[2.942665] (cv_algorithm) StdoutLine: {'line': b'running install\n'}
+[2.955084] (cv_algorithm) StdoutLine: {'line': b'running install_lib\n'}
+[2.992075] (cv_algorithm) StdoutLine: {'line': b'running install_data\n'}
+[2.994002] (cv_algorithm) StdoutLine: {'line': b'running install_egg_info\n'}
+[3.031189] (cv_algorithm) StdoutLine: {'line': b"removing '/home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm-0.0.0-py3.12.egg-info' (and everything under it)\n"}
+[3.033554] (cv_algorithm) StdoutLine: {'line': b'Copying ../../build/cv_algorithm/cv_algorithm.egg-info to /home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm-0.0.0-py3.12.egg-info\n'}
+[3.035925] (cv_algorithm) StdoutLine: {'line': b'running install_scripts\n'}
+[3.040281] (-) TimerEvent: {}
+[3.141956] (-) TimerEvent: {}
+[3.243581] (-) TimerEvent: {}
+[3.322773] (cv_algorithm) StdoutLine: {'line': b'Installing fish_publisher script to /home/khadas/computer-vision/install/cv_algorithm/lib/cv_algorithm\n'}
+[3.324988] (cv_algorithm) StdoutLine: {'line': b"writing list of installed files to '/home/khadas/computer-vision/build/cv_algorithm/install.log'\n"}
+[3.343894] (-) TimerEvent: {}
+[3.445604] (-) TimerEvent: {}
+[3.463017] (cv_algorithm) CommandEnded: {'returncode': 0}
+[3.547424] (-) TimerEvent: {}
+[3.575055] (cv_algorithm) JobEnded: {'identifier': 'cv_algorithm', 'rc': 0}
+[3.578681] (-) EventReactorShutdown: {}

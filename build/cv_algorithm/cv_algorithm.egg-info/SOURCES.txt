@@ -9,7 +9,7 @@ setup.py
 ../../build/cv_algorithm/cv_algorithm.egg-info/top_level.txt
 ../../build/cv_algorithm/cv_algorithm.egg-info/zip-safe
 cv_algorithm/__init__.py
-cv_algorithm/cv_algorithm.py
+cv_algorithm/fish_publisher.py
 resource/cv_algorithm
 test/test_copyright.py
 test/test_flake8.py

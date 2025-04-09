@@ -1,0 +1,141 @@
+import os
+import cv2
+import csv
+import time
+import numpy as np
+from ultralytics import YOLO
+import pyrealsense2 as rs
+
+print("Code started")
+
+# Load YOLO model
+model = YOLO("/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt")
+
+# Save paths
+save_path_csv = "/home/khadas/computer-vision/yolo_output/fish_data.csv"
+save_path_modem_csv = "/home/khadas/computer-vision/yolo_output/send_data.csv"
+save_path = "/home/khadas/computer-vision/yolo_output/images"
+save_dir = "/home/khadas/computer-vision/yolo_output/results"
+os.makedirs(save_path, exist_ok=True)
+os.makedirs(save_dir, exist_ok=True)
+
+# Initialize RealSense pipeline
+pipe = rs.pipeline()
+cfg = rs.config()
+cfg.enable_stream(rs.stream.depth, 1280, 720, rs.format.z16, 30)
+pipe.start(cfg)
+
+# Manual exposure settings
+sensor = pipe.get_active_profile().get_device().query_sensors()[1]
+sensor.set_option(rs.option.enable_auto_exposure, 0)
+sensor.set_option(rs.option.exposure, 100)
+
+# Initialize camera
+cap = cv2.VideoCapture(4)
+cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
+cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 720)
+
+if not cap.isOpened(): #check if camera is connected
+    raise Exception("Error: Could not open webcam")
+
+prev_gray = None
+last_saved_file = None
+motion_detected = False
+
+try:
+    while True:
+        frames = pipe.wait_for_frames()
+        depth_frame = frames.get_depth_frame()
+        depth_image = np.asanyarray(depth_frame.get_data())
+
+        ret, curr_frame = cap.read()
+        if not ret:
+            print("Error: Can't receive frame.")
+            continue
+
+        curr_gray = cv2.cvtColor(curr_frame, cv2.COLOR_BGR2GRAY)
+
+        if prev_gray is None:
+            prev_gray = curr_gray
+            continue
+
+        frame_diff = cv2.absdiff(prev_gray, curr_gray)
+        _, thresh = cv2.threshold(frame_diff, 25, 255, cv2.THRESH_BINARY)
+        change_ratio = (np.count_nonzero(thresh) / thresh.size) * 100
+
+        if change_ratio > 3:
+            print("Motion Detected! Capturing image.")
+            timestamp = round(time.time())
+            last_saved_file = os.path.join(save_path, f"motion_capture_{timestamp}.jpg")
+            cv2.imwrite(last_saved_file, curr_frame)
+            print(f"Image saved at: {last_saved_file}")
+            motion_detected = True
+
+        if motion_detected and last_saved_file:
+            print("Running YOLO on captured image.")
+            results = model.predict([last_saved_file], conf=0.5)
+
+            for result in results:
+                boxes = result.boxes if result.boxes is not None else []
+                object_count = len(boxes)
+                print(f"Total objects detected: {object_count}")
+
+                detected_image = cv2.imread(last_saved_file)
+
+                for box in boxes:
+                    x_min, y_min, x_max, y_max = box.xyxy[0].tolist()
+                    x_center = int((x_min + x_max) / 2)
+                    y_center = int((y_min + y_max) / 2)
+                    box_width = x_max - x_min
+                    box_height = y_max - y_min
+
+                    x_center = np.clip(x_center, 0, depth_image.shape[1] - 1)
+                    y_center = np.clip(y_center, 0, depth_image.shape[0] - 1)
+
+                    depth_value = depth_image[y_center, x_center] / 10  # mm to cm
+
+                    if depth_value == 0:
+                        print(f" Skipping object at ({x_center}, {y_center}) due to invalid depth.")
+                        continue
+
+                    fishwidth = (2 * depth_value / np.tan(np.radians((180 - 69) / 2))) * (box_width / 1280)
+                    fishheight = (2 * depth_value / np.tan(np.radians((180 - 42) / 2))) * (box_height / 720)
+
+                    print(f" Object at ({x_center}, {y_center}) | Depth: {depth_value:.2f} cm")
+                    print("width is ", round(fishwidth, 2))
+                    print("height is ", round(fishheight, 2))
+
+                    confidence = round(box.conf[0].item(), 2) if box.conf is not None else 0.0
+                    center = f"({x_center}, {y_center})"
+
+                    # find fish data
+                    fish_array = [timestamp, object_count, confidence, center, depth_value, round(fishwidth, 2), round(fishheight, 2)]
+                    send_array = [float(timestamp % 100000), float(object_count), round(fishwidth, 2)]
+
+                    print("saving object in csv")
+                    with open(save_path_csv, mode='a', newline='') as file:
+                        writer = csv.writer(file)
+                        writer.writerow(fish_array)
+                    time.sleep(0.2)
+                    with open(save_path_modem_csv, mode='a', newline='') as file:
+                        writer = csv.writer(file)
+                        writer.writerow(send_array)
+
+            # Create flag to trigger ROS 2 publisher
+            open("/home/khadas/computer-vision/yolo_output/publishing.flag", 'w').close()
+            print("Flag file created to trigger publisher.")
+            
+            motion_detected = False
+            last_saved_file = None
+            print("finished processing image, start waiting 10 seconds")
+            time.sleep(10)
+
+        prev_gray = curr_gray
+
+except KeyboardInterrupt:
+    print("Keyboard interrupt received. Exiting...")
+
+finally:
+    print("Releasing resources...")
+    cap.release()
+    pipe.stop()

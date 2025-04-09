@@ -20,7 +20,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'cv_algorithm = cv_algorithm.cv_algorithm:main',
+            'fish_publisher = cv_algorithm.fish_publisher:main',
         ],
     },
 )
