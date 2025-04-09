@@ -120,6 +120,10 @@ Source the environment
 # Possible values are: setup.bash, setup.sh, setup.zsh
 source /opt/ros/jazzy/setup.bash
 ```
+You will also need this when workin with ROS2
+```
+sudo apt install colcon
+```
 Now your ROS2 is installed and should work!
 
 ## Downloading nessecary packages and libraries
@@ -133,6 +137,10 @@ We need to install python 3.9 to run the cv_algorithm, while still the systemwid
 ```
 sudo apt update
 sudo apt upgrade -y
+```
+```
+sudo add-apt-repository ppa:deadsnakes/ppa
+sudo apt update
 ```
 ```
 sudo apt install -y python3.9 python3.9-dev python3.9-distutils
