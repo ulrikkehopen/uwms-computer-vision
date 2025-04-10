@@ -6,6 +6,26 @@ import numpy as np
 from ultralytics import YOLO
 import pyrealsense2 as rs
 
+def average(list):
+    list = sorted(list)
+    result = []
+    group = [list[0]]
+    num_array = []
+    num = 1
+    for fish in list[1:]:
+        if (abs(fish-group[-1])<=0.5):
+            group.append(fish)
+            num += 1
+        else:
+            result.append(sum(group)/len(group))
+            num_array.append(num)
+            num = 1
+            group = [fish]
+            
+    result.append(sum(group)/len(group))
+    num_array.append(num)
+    return result, num_array
+
 print("Code started")
 
 # Load YOLO model
@@ -114,24 +134,25 @@ try:
 
                     # find fish data
                     fish_array = [timestamp, object_count, confidence, center, depth_value, round(fishlength, 2), round(fishheight, 2)]
-                    send_array = [float(timestamp % 100000), float(object_count), round(fishlength, 2)]
-
+                    
                     print("saving object in csv")
                     with open(save_path_csv, mode='a', newline='') as file:
                         writer = csv.writer(file)
                         writer.writerow(fish_array)
 
                     time.sleep(0.2)
-
-                    with open(save_path_modem_csv, mode='a', newline='') as file:
-                        writer = csv.writer(file)
-                        writer.writerow(send_array)
                     
                     # Draw results on the image
                     cv2.circle(detected_image, (x_center, y_center), 5, (0, 0, 255), -1)
                     cv2.rectangle(detected_image, (int(x_min), int(y_min)), (int(x_max), int(y_max)), (0, 255, 0), 2)
                 
-                fish_lengths = sorted(fish_lengths)
+                fish_groups, fish_numbers = average(fish_lengths)
+                for i in range(0, len(fish_groups)):
+
+                    send_array = [float(timestamp % 100000), float(fish_numbers[i]), round(fish_groups[i], 2)]
+                    with open(save_path_modem_csv, mode='a', newline='') as file:
+                        writer = csv.writer(file)
+                        writer.writerow(send_array)
 
                 detect_save_path = os.path.join(save_dir, f"detection_{timestamp}.jpg")
                 cv2.imwrite(detect_save_path, detected_image)  
