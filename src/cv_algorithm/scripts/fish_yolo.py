@@ -82,6 +82,8 @@ try:
 
                 detected_image = cv2.imread(last_saved_file)
 
+                fish_lengths = [] # saving the length of each fish to an array
+
                 for box in boxes:
                     x_min, y_min, x_max, y_max = box.xyxy[0].tolist()
                     x_center = int((x_min + x_max) / 2)
@@ -98,28 +100,41 @@ try:
                         print(f" Skipping object at ({x_center}, {y_center}) due to invalid depth.")
                         continue
 
-                    fishwidth = (2 * depth_value / np.tan(np.radians((180 - 69) / 2))) * (box_width / 1280)
+                    fishlength = (2 * depth_value / np.tan(np.radians((180 - 69) / 2))) * (box_width / 1280)
                     fishheight = (2 * depth_value / np.tan(np.radians((180 - 42) / 2))) * (box_height / 720)
 
+                    fish_lengths.append(fishlength) # add all the fish lengths to the array
+
                     print(f" Object at ({x_center}, {y_center}) | Depth: {depth_value:.2f} cm")
-                    print("width is ", round(fishwidth, 2))
-                    print("height is ", round(fishheight, 2))
+                    print("width is ", round(fishlength, 2))
+                    #print("height is ", round(fishheight, 2))        
 
                     confidence = round(box.conf[0].item(), 2) if box.conf is not None else 0.0
                     center = f"({x_center}, {y_center})"
 
                     # find fish data
-                    fish_array = [timestamp, object_count, confidence, center, depth_value, round(fishwidth, 2), round(fishheight, 2)]
-                    send_array = [float(timestamp % 100000), float(object_count), round(fishwidth, 2)]
+                    fish_array = [timestamp, object_count, confidence, center, depth_value, round(fishlength, 2), round(fishheight, 2)]
+                    send_array = [float(timestamp % 100000), float(object_count), round(fishlength, 2)]
 
                     print("saving object in csv")
                     with open(save_path_csv, mode='a', newline='') as file:
                         writer = csv.writer(file)
                         writer.writerow(fish_array)
+
                     time.sleep(0.2)
+
                     with open(save_path_modem_csv, mode='a', newline='') as file:
                         writer = csv.writer(file)
                         writer.writerow(send_array)
+                    
+                    # Draw results on the image
+                    cv2.circle(detected_image, (x_center, y_center), 5, (0, 0, 255), -1)
+                    cv2.rectangle(detected_image, (int(x_min), int(y_min)), (int(x_max), int(y_max)), (0, 255, 0), 2)
+                
+                fish_lengths = sorted(fish_lengths)
+
+                detect_save_path = os.path.join(save_dir, f"detection_{timestamp}.jpg")
+                cv2.imwrite(detect_save_path, detected_image)  
 
             # Create flag to trigger ROS 2 publisher
             open("/home/khadas/computer-vision/yolo_output/publishing.flag", 'w').close()
