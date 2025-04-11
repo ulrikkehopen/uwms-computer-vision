@@ -122,7 +122,7 @@ source /opt/ros/jazzy/setup.bash
 ```
 You will also need this when workin with ROS2
 ```
-sudo apt install colcon
+sudo apt install python3-colcon-common-extensions
 ```
 Now your ROS2 is installed and should work!
 
