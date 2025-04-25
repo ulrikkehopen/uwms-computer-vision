@@ -5,7 +5,6 @@ import csv
 import os
 from rclpy.qos import QoSProfile, QoSHistoryPolicy, QoSReliabilityPolicy, QoSDurabilityPolicy
 
-# Path to CSV and flag file
 CSV_PATH = '/home/khadas/computer-vision/yolo_output/send_data.csv'
 FLAG_PATH = '/home/khadas/computer-vision/yolo_output/publishing.flag'
 
@@ -20,7 +19,6 @@ def create_compatible_qos():
     )
     return profile
 
-
 class FishPublisher(Node):
     def __init__(self):
         super().__init__('fish_publisher')
@@ -30,10 +28,10 @@ class FishPublisher(Node):
 
     def timer_callback(self):
         if not os.path.exists(FLAG_PATH):
-            return  # No trigger, skip
+            return  # skip if no publish flag
 
         if not os.path.exists(CSV_PATH):
-            self.get_logger().info(f"CSV file does not exist: {CSV_PATH}")
+            self.get_logger().info("CSV file does not exist: ", CSV_PATH)
             return
 
         with open(CSV_PATH, 'r') as csvfile:
@@ -45,15 +43,15 @@ class FishPublisher(Node):
                 try:
                     msg.data = [float(val.strip()) for val in row if val.strip()]
                     self.publisher_.publish(msg)
-                    self.get_logger().info(f'Published: {msg.data}')
+                    self.get_logger().info("Published: ", msg.data)
                 except ValueError:
-                    self.get_logger().warn(f"Skipping invalid row: {row}")
+                    self.get_logger().warn("Skipping invalid row: ", row)
 
-        # Clear the CSV
+        # Clear the CSV file
         open(CSV_PATH, 'w').close()
-        self.get_logger().info("CSV cleared.")
+        self.get_logger().info("CSV cleared")
 
-        # Remove flag to signal done
+        # Remove flag when done publishing
         os.remove(FLAG_PATH)
 
 def main(args=None):

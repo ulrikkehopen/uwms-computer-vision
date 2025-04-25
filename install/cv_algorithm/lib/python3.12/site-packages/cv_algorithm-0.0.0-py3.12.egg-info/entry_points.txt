@@ -1,2 +1,0 @@
-[console_scripts]
-fish_publisher = cv_algorithm.fish_publisher:main

@@ -8,6 +8,8 @@ import pyrealsense2 as rs
 
 def average(list):
     list = sorted(list)
+    if len(list)<1:
+        list.append(0)
     result = []
     group = [list[0]]
     num_array = []
@@ -25,8 +27,6 @@ def average(list):
     result.append(sum(group)/len(group))
     num_array.append(num)
     return result, num_array
-
-print("Code started")
 
 # Load YOLO model
 model = YOLO("/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt")
@@ -48,7 +48,7 @@ pipe.start(cfg)
 # Manual exposure settings
 sensor = pipe.get_active_profile().get_device().query_sensors()[1]
 sensor.set_option(rs.option.enable_auto_exposure, 0)
-sensor.set_option(rs.option.exposure, 100)
+sensor.set_option(rs.option.exposure, 100) # adjust exposure for environment
 
 # Initialize camera
 cap = cv2.VideoCapture(4)
@@ -70,7 +70,7 @@ try:
 
         ret, curr_frame = cap.read()
         if not ret:
-            print("Error: Can't receive frame.")
+            print("Error: Can't receive frame")
             continue
 
         curr_gray = cv2.cvtColor(curr_frame, cv2.COLOR_BGR2GRAY)
@@ -88,17 +88,17 @@ try:
             timestamp = round(time.time())
             last_saved_file = os.path.join(save_path, f"motion_capture_{timestamp}.jpg")
             cv2.imwrite(last_saved_file, curr_frame)
-            print(f"Image saved at: {last_saved_file}")
+            print("Image saved at: ", last_saved_file)
             motion_detected = True
 
         if motion_detected and last_saved_file:
-            print("Running YOLO on captured image.")
-            results = model.predict([last_saved_file], conf=0.5)
+            print("Running YOLO on captured image")
+            results = model.predict([last_saved_file], conf=0.5) #adjust confidence here
 
             for result in results:
                 boxes = result.boxes if result.boxes is not None else []
                 object_count = len(boxes)
-                print(f"Total objects detected: {object_count}")
+                print("Total objects detected: ", object_count)
 
                 detected_image = cv2.imread(last_saved_file)
 
@@ -114,27 +114,28 @@ try:
                     x_center = np.clip(x_center, 0, depth_image.shape[1] - 1)
                     y_center = np.clip(y_center, 0, depth_image.shape[0] - 1)
 
-                    depth_value = depth_image[y_center, x_center] / 10  # mm to cm
+                    depth_value = depth_image[y_center, x_center] / 10  # mm to cm convert
 
                     if depth_value == 0:
-                        print(f" Skipping object at ({x_center}, {y_center}) due to invalid depth.")
+                        print("Skipping object at ", x_center," ", y_center, "due to invalid depth")
                         continue
 
-                    fishlength = (2 * depth_value / np.tan(np.radians((180 - 69) / 2))) * (box_width / 1280)
-                    fishheight = (2 * depth_value / np.tan(np.radians((180 - 42) / 2))) * (box_height / 720)
+                    fish_length = (2 * depth_value / np.tan(np.radians((180 - 69) / 2))) * (box_width / 1280)
+                    fish_height = (2 * depth_value / np.tan(np.radians((180 - 42) / 2))) * (box_height / 720)
 
-                    fish_lengths.append(fishlength) # add all the fish lengths to the array
+                    fish_lengths.append(fish_length) # add all the fish lengths to the array
 
-                    print(f" Object at ({x_center}, {y_center}) | Depth: {depth_value:.2f} cm")
-                    print("width is ", round(fishlength, 2))
-                    #print("height is ", round(fishheight, 2))        
+                    print("Object at", x_center, y_center, "has depth", round(depth_value, 2), "cm")
+                    print("fish lenght is ", round(fish_length, 2))     
 
                     confidence = round(box.conf[0].item(), 2) if box.conf is not None else 0.0
+                    class_id = int(box.cls[0].item()) if box.cls is not None else -1
                     center = f"({x_center}, {y_center})"
 
                     # find fish data
-                    fish_array = [timestamp, object_count, confidence, center, depth_value, round(fishlength, 2), round(fishheight, 2)]
-                    
+                    fish_array = [timestamp, class_id, object_count, confidence, center, depth_value, round(fish_length, 2), round(fish_height, 2)]
+                    print("class id is ", class_id)
+
                     print("saving object in csv")
                     with open(save_path_csv, mode='a', newline='') as file:
                         writer = csv.writer(file)
