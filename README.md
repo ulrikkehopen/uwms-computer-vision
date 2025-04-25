@@ -122,7 +122,7 @@ source /opt/ros/jazzy/setup.bash
 ```
 You will also need this when workin with ROS2
 ```
-sudo apt install colcon
+sudo apt install python3-colcon-common-extensions
 ```
 Now your ROS2 is installed and should work!
 
@@ -146,7 +146,8 @@ sudo apt update
 sudo apt install -y python3.9 python3.9-dev python3.9-distutils
 ```
 ```
-curl -sS https://bootstrap.pypa.io/get-pip.py | sudo python3.9
+curl -sS https://bootstrap.pypa.io/get-pip.py -o get-pip.py
+python3.9 get-pip.py --user
 ```
 Verify installation
 ```
@@ -159,7 +160,7 @@ python3.9 -m pip install opencv-python
 ```
 ### Install numpy for python 3.9
 ```
-python3.9 -m pip install --upgrade --force-reinstall --user numpy
+python3.9 -m pip install --user numpy
 
 ```
 ### Install ultralytics for python 3.9
@@ -187,10 +188,6 @@ In a second terminal run this:
 source /opt/ros/jazzy/setup.bash
 ros2 run cv_algorithm fish_publisher
 ```
-
-
-
-
 
 
 
