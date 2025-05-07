@@ -43,7 +43,7 @@ class FishPublisher(Node):
                 try:
                     msg.data = [float(val.strip()) for val in row if val.strip()]
                     self.publisher_.publish(msg)
-                    self.get_logger().info("Published: ", msg.data)
+                    self.get_logger().info(f"Published: {msg.data}")
                 except ValueError:
                     self.get_logger().warn("Skipping invalid row: ", row)
 

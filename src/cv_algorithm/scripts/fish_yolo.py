@@ -45,10 +45,9 @@ cfg = rs.config()
 cfg.enable_stream(rs.stream.depth, 1280, 720, rs.format.z16, 30)
 pipe.start(cfg)
 
-# Manual exposure settings
+# Exposure settings
 sensor = pipe.get_active_profile().get_device().query_sensors()[1]
-sensor.set_option(rs.option.enable_auto_exposure, 0)
-sensor.set_option(rs.option.exposure, 100) # adjust exposure for environment
+sensor.set_option(rs.option.enable_auto_exposure, 1)
 
 # Initialize camera
 cap = cv2.VideoCapture(4)
@@ -83,7 +82,7 @@ try:
         _, thresh = cv2.threshold(frame_diff, 25, 255, cv2.THRESH_BINARY)
         change_ratio = (np.count_nonzero(thresh) / thresh.size) * 100
 
-        if change_ratio > 3:
+        if change_ratio > 3.5:
             print("Motion Detected! Capturing image.")
             timestamp = round(time.time())
             last_saved_file = os.path.join(save_path, f"motion_capture_{timestamp}.jpg")
@@ -93,7 +92,7 @@ try:
 
         if motion_detected and last_saved_file:
             print("Running YOLO on captured image")
-            results = model.predict([last_saved_file], conf=0.5) #adjust confidence here
+            results = model.predict([last_saved_file], conf=0.4) # adjust confidence here
 
             for result in results:
                 boxes = result.boxes if result.boxes is not None else []
@@ -120,9 +119,11 @@ try:
                         print("Skipping object at ", x_center," ", y_center, "due to invalid depth")
                         continue
 
-                    fish_length = (2 * depth_value / np.tan(np.radians((180 - 69) / 2))) * (box_width / 1280)
-                    fish_height = (2 * depth_value / np.tan(np.radians((180 - 42) / 2))) * (box_height / 720)
-
+                    alpha = abs((x_center - 1280/2) / (1280/2))
+                    gamma = abs((y_center - 720/2) / (720/2))
+                    
+                    fish_length = (2 * (box_width/1280) * np.tan(np.radians(69/2)) * depth_value) / (np.sqrt(1 + np.tan(np.radians(69/2))**2 * alpha**2))
+                    fish_height = ( 2 * (box_height/720) * np.tan(np.radians(42/2)) * depth_value) / (np.sqrt(1 + np.tan(np.radians(42/2))**2 * gamma**2))
                     fish_lengths.append(fish_length) # add all the fish lengths to the array
 
                     print("Object at", x_center, y_center, "has depth", round(depth_value, 2), "cm")
@@ -161,11 +162,11 @@ try:
             # Create flag to trigger ROS 2 publisher
             open("/home/khadas/computer-vision/yolo_output/publishing.flag", 'w').close()
             print("Flag file created to trigger publisher.")
-            
+
             motion_detected = False
             last_saved_file = None
-            print("finished processing image, start waiting 10 seconds")
-            time.sleep(10)
+            print("finished processing image, start waiting 15 seconds")
+            time.sleep(15)
 
         prev_gray = curr_gray
 

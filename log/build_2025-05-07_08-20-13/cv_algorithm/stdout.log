@@ -1,0 +1,23 @@
+running egg_info
+writing ../../build/cv_algorithm/cv_algorithm.egg-info/PKG-INFO
+writing dependency_links to ../../build/cv_algorithm/cv_algorithm.egg-info/dependency_links.txt
+writing entry points to ../../build/cv_algorithm/cv_algorithm.egg-info/entry_points.txt
+writing requirements to ../../build/cv_algorithm/cv_algorithm.egg-info/requires.txt
+writing top-level names to ../../build/cv_algorithm/cv_algorithm.egg-info/top_level.txt
+reading manifest file '../../build/cv_algorithm/cv_algorithm.egg-info/SOURCES.txt'
+writing manifest file '../../build/cv_algorithm/cv_algorithm.egg-info/SOURCES.txt'
+running build
+running build_py
+copying cv_algorithm/__init__.py -> /home/khadas/computer-vision/build/cv_algorithm/build/lib/cv_algorithm
+copying cv_algorithm/fish_publisher.py -> /home/khadas/computer-vision/build/cv_algorithm/build/lib/cv_algorithm
+running install
+running install_lib
+running install_data
+copying resource/cv_algorithm -> /home/khadas/computer-vision/install/cv_algorithm/share/ament_index/resource_index/packages
+copying package.xml -> /home/khadas/computer-vision/install/cv_algorithm/share/cv_algorithm
+running install_egg_info
+removing '/home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm-0.0.0-py3.12.egg-info' (and everything under it)
+Copying ../../build/cv_algorithm/cv_algorithm.egg-info to /home/khadas/computer-vision/install/cv_algorithm/lib/python3.12/site-packages/cv_algorithm-0.0.0-py3.12.egg-info
+running install_scripts
+Installing fish_publisher script to /home/khadas/computer-vision/install/cv_algorithm/lib/cv_algorithm
+writing list of installed files to '/home/khadas/computer-vision/build/cv_algorithm/install.log'

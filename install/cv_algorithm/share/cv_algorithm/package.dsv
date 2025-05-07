@@ -1,0 +1,6 @@
+source;share/cv_algorithm/hook/pythonpath.ps1
+source;share/cv_algorithm/hook/pythonpath.dsv
+source;share/cv_algorithm/hook/pythonpath.sh
+source;share/cv_algorithm/hook/ament_prefix_path.ps1
+source;share/cv_algorithm/hook/ament_prefix_path.dsv
+source;share/cv_algorithm/hook/ament_prefix_path.sh
