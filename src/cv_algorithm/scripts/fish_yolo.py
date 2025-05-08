@@ -135,7 +135,6 @@ try:
 
                     # find fish data
                     fish_array = [timestamp, class_id, object_count, confidence, center, depth_value, round(fish_length, 2), round(fish_height, 2)]
-                    print("class id is ", class_id)
 
                     print("saving object in csv")
                     with open(save_path_csv, mode='a', newline='') as file:
