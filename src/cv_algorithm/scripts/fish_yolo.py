@@ -176,3 +176,4 @@ finally:
     print("Releasing resources...")
     cap.release()
     pipe.stop()
+

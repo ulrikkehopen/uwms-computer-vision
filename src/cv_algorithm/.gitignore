@@ -1,0 +1,8 @@
+*.jpg
+*.jpeg
+*.png
+test_image.py
+restore_test.py
+*.pyc
+__pycache__/
+connect.ps1
