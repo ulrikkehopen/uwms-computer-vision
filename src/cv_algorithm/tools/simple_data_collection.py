@@ -7,17 +7,16 @@ from ultralytics import YOLO
 import pyrealsense2 as rs
 from collections import defaultdict
 
-
+""""Script for data collection on khadas using RealSense and a webcam, 
+saving images when motion is detected, then waiting 15 seconds before next detection."""
 
 
 # ----------------- config -----------------
-#MODEL_PATH = "/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt"
-#SAVE_DIR   = "/home/khadas/computer-vision/yolo_output/data_collection"
-#FLAG_PATH  = "/home/khadas/computer-vision/yolo_output/publishing.flag"
-MODEL_PATH = r"C:\Users\ulrikkbh\OneDrive - NTNU\Documents\code\CV\Computer-Vision\yolo_output\nanoBestYolo.pt"
-SAVE_DIR = r"C:\Users\ulrikkbh\Documents\Prosjektoppgave\UWMS\Khadas\Tracking\Tracking results\data_collection"
+MODEL_PATH = "/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt"
+SAVE_DIR   = "/home/khadas/computer-vision/yolo_output/data_collection"
+FLAG_PATH  = "/home/khadas/computer-vision/yolo_output/publishing.flag"
 
-# Save paths
+os.makedirs(SAVE_DIR, exist_ok=True)
 
 SAVE_PATH_CSV = "/home/khadas/computer-vision/yolo_output/fish_data.csv"
 SAVE_PATH_MODEM_CSV = "/home/khadas/computer-vision/yolo_output/send_data.csv"
@@ -25,25 +24,13 @@ SAVE_CSV = False
 
 COLLECT_MODE = True  # Set to True to enable data collection mode
 
-CAM_INDEX = 1
+CAM_INDEX = 4
 FRAME_W, FRAME_H = 1280, 720
 
 MOTION_THR = 3.5          # % of changed pixels to consider "motion"
 NO_MOTION_LIMIT = 30      # stop tracking after this many consecutive no-motion frames
 SHOW = False              # set True if you have a display
-FRAME_CAPTURE = 9
-
-
-
-
-
-
-os.makedirs(SAVE_DIR, exist_ok=True)
-
-# Load YOLO model
-model = YOLO(MODEL_PATH)
-track_history = defaultdict(lambda: [])
-
+FRAME_CAPTURE = 3
 
 
 # Initialize RealSense pipeline
@@ -117,7 +104,6 @@ try:
         if motion_detected:
             frame_idx += 1
             if frame_idx % FRAME_CAPTURE == 0 and frame_idx < 450:
-
                 img_save_path = os.path.join(timestamp_dir, f"motion_capture_{frame_idx:05d}.jpg")
                 cv2.imwrite(img_save_path, curr_frame)
                 #print("Image saved at: ", img_save_path)

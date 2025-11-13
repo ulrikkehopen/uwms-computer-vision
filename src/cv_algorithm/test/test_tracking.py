@@ -9,13 +9,17 @@ from collections import defaultdict
 from src.cv_algorithm.tools.yolo_tracker import Tracker
 
 
+"""Test tracking using a camera feed from RealSense. 
+Saves annotated frames and tracking data when motion is detected.
+SAVE_TIMING option to record tracking time per frame.
+If too many frames per second, adjust FRAME_CAPTURE to save every nth frame."""
 
 # ----------------- config -----------------
-#MODEL_PATH = "/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt"
-#SAVE_DIR   = "/home/khadas/computer-vision/yolo_output/data_collection"
+MODEL_PATH = "/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt"
+SAVE_DIR   = "/home/khadas/computer-vision/yolo_output/data_collection/tracking"
 #FLAG_PATH  = "/home/khadas/computer-vision/yolo_output/publishing.flag"
-MODEL_PATH = r"C:\Users\ulrikkbh\OneDrive - NTNU\Documents\code\CV\Computer-Vision\yolo_output\nanoBestYolo.pt"
-SAVE_DIR = r"C:\Users\ulrikkbh\Documents\Prosjektoppgave\UWMS\Khadas\Tracking\Tracking results\data_collection"
+#MODEL_PATH = r"C:\Users\ulrikkbh\OneDrive - NTNU\Documents\code\CV\Computer-Vision\yolo_output\nanoBestYolo.pt"
+#SAVE_DIR = r"C:\Users\ulrikkbh\Documents\Prosjektoppgave\UWMS\Khadas\Tracking\Tracking results\data_collection"
 
 # Save paths
 
@@ -29,10 +33,10 @@ CAM_INDEX = 1
 FRAME_W, FRAME_H = 1280, 720
 
 MOTION_THR = 3.5          # % of changed pixels to consider "motion"
-NO_MOTION_LIMIT = 100      # stop tracking after this many consecutive no-motion frames
+NO_MOTION_LIMIT = 450      # stop tracking after this many consecutive no-motion frames
 SHOW = False              # set True if you have a display
-FRAME_CAPTURE = 1
-
+FRAME_CAPTURE = 3
+SAVE_TIMING = True
 
 
 
@@ -74,7 +78,7 @@ cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 if not cap.isOpened(): #check if camera is connected
     raise Exception("Error: Could not open webcam")
 
-tracker = Tracker(model_path=MODEL_PATH)
+tracker = Tracker(model_path=MODEL_PATH, timing=SAVE_TIMING)
 
 prev_gray = None
 frame_idx = 0
@@ -122,8 +126,11 @@ try:
             frame_idx += 1
             if frame_idx % FRAME_CAPTURE == 0 and frame_idx < 450:
                 img_save_path = os.path.join(timestamp_dir, f"motion_capture_{frame_idx:05d}.jpg")
-                #cv2.imwrite(img_save_path, curr_frame)
-                annotated_frame =tracker.track_frame(curr_frame)
+                cv2.imwrite(img_save_path, curr_frame)
+                t1 = time.perf_counter()
+                annotated_frame = tracker.track_frame(curr_frame,frame_idx=frame_idx) #tracker not using depth for now, could be added later
+                t2 = time.perf_counter()
+                print(f"Tracking time for frame {frame_idx}: {t2 - t1:.5f} seconds")
                 img_save_path = os.path.join(timestamp_dir, f"annotated_{frame_idx:05d}.jpg")
                 cv2.imwrite(img_save_path, annotated_frame)
                 #print("Image saved at: ", img_save_path)
