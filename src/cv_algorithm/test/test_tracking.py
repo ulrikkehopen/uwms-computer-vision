@@ -71,7 +71,7 @@ sensor.set_option(rs.option.enable_auto_exposure, 1)
 
 # Initialize camera
 
-cap = cv2.VideoCapture(1)
+cap = cv2.VideoCapture(CAM_INDEX)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
