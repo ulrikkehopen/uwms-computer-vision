@@ -188,9 +188,40 @@ In a second terminal run this:
 source /opt/ros/jazzy/setup.bash
 ros2 run cv_algorithm fish_publisher
 ```
+If this does not work, try
+```
+cd ~/computer-vision/src/cv_algorithm
+source ~/computer-vision/install/setup.bash
+ros2 run cv_algorithm fish_publisher
+```
 
+## Launch fish_yolo_test_restore:
 
+Works as fish_yolo, but needs restore_roi, so it should be ran from computer_vision/src as amodule
 
+```
+source /opt/ros/jazzy/setup.bash
+cd ~/computer-vision/src
+python3.9 -m cv_algorithm.scripts.fish_yolo_test_restore -v
 
+```
+
+## Simple data collection
+```
+python3.9 ~/computer-vision/src/cv_algorithm/tools/simple_data_collection.py
+
+```
+
+## Tracking 
+
+yolo_tracker.py needs to be imported to tools
+Some configurations can be done on stationary computer before, such as choosing to save timing data, and choosing to save both annotated and non annotated frames
+
+Run as this:
+```
+cd ~/computer-vision/src
+python3.9 -m cv_algorithm.test.test_tracking -v
+
+```
 
 
