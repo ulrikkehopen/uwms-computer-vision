@@ -29,7 +29,7 @@ SAVE_CSV = False
 
 COLLECT_MODE = True  # Set to True to enable data collection mode
 
-CAM_INDEX = 1
+CAM_INDEX = 4
 FRAME_W, FRAME_H = 1280, 720
 
 MOTION_THR = 3.5          # % of changed pixels to consider "motion"
