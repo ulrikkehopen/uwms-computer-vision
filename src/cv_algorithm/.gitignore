@@ -6,3 +6,4 @@ restore_test.py
 *.pyc
 __pycache__/
 connect.ps1
+test_image_crop.py

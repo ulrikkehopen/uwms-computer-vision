@@ -15,6 +15,9 @@ saving images when motion is detected, then waiting 15 seconds before next detec
 MODEL_PATH = "/home/khadas/computer-vision/yolo_output/nanoBestYolo.pt"
 SAVE_DIR   = "/home/khadas/computer-vision/yolo_output/data_collection"
 FLAG_PATH  = "/home/khadas/computer-vision/yolo_output/publishing.flag"
+MODEL_PATH = r"C:\Users\ulrikkbh\OneDrive - NTNU\Documents\code\CV\Computer-Vision\yolo_output\nanoBestYolo.pt"
+SAVE_DIR = r"C:\Users\ulrikkbh\Documents\Prosjektoppgave\UWMS\Khadas\Tracking\Tracking results\data_collection"
+
 
 os.makedirs(SAVE_DIR, exist_ok=True)
 
@@ -24,7 +27,7 @@ SAVE_CSV = False
 
 COLLECT_MODE = True  # Set to True to enable data collection mode
 
-CAM_INDEX = 4
+CAM_INDEX = 1
 FRAME_W, FRAME_H = 1280, 720
 
 MOTION_THR = 3.5          # % of changed pixels to consider "motion"

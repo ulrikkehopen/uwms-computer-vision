@@ -3,3 +3,8 @@
 *.png
 launch.json
 settings.json
+.venv/
+runs/
+
+.venv/
+__pycache__/

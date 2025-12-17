@@ -44,7 +44,14 @@ os.makedirs(save_dir, exist_ok=True)
 pipe = rs.pipeline()
 cfg = rs.config()
 cfg.enable_stream(rs.stream.depth, 1280, 720, rs.format.z16, 30)
-pipe.start(cfg)
+rs_started = False
+try:
+    pipe.start(cfg)
+    rs_started = True
+    time.sleep(0.3)  # warm-up
+except Exception as e:
+    print(f"Failed to start RealSense: {e}")
+
 
 # Exposure settings
 sensor = pipe.get_active_profile().get_device().query_sensors()[1]
